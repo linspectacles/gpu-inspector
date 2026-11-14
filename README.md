@@ -8,7 +8,6 @@ Current release: **0.0.4**
 
 Repository: <https://github.com/linspectacles/gpu-inspector>
 
-
 <p align="center">
   <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/gpu-inspector.png">
     <img
@@ -18,6 +17,7 @@ Repository: <https://github.com/linspectacles/gpu-inspector>
     >
   </a>
 </p>
+
 ## What GPU Inspector is
 
 GPU Inspector answers a focused question: **what GPU/DRM devices does Linux expose, what relationships and client statistics do their drivers report, and which visible processes are using them?**
