@@ -9,16 +9,16 @@ Current release: **0.0.4**
 Repository: <https://github.com/linspectacles/gpu-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/gpu-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/gpu-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/gpu-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/gpu-inspector.png"
       alt="GPU Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What GPU Inspector is
+## Overview
 
 GPU Inspector answers a focused question: **what GPU/DRM devices does Linux expose, what relationships and client statistics do their drivers report, and which visible processes are using them?**
 
@@ -112,16 +112,16 @@ The source recommends PyQt6 `>=6.6,<6.12`.
 
 Create a local virtual environment if you do not already have the required Python packages in the environment you want to use:
 
+The standalone launcher imports the `linspectacles_gpu_inspector` package. If your extracted source folder has a different name (for example, `gpu-inspector-main` after downloading from GitHub), rename it to `linspectacles_gpu_inspector` first. Run the following commands from its parent directory:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install "PyQt6>=6.6,<6.12"
-python3 -m linspectacles_gpu_inspector.standalone
+python3 linspectacles_gpu_inspector/standalone.py
 ```
 
 No vendor GPU utility or root access is required for the generic inventory.
-
-No RPM installation instructions are included in this README.
 
 ## LinSpectacles Hub
 
@@ -140,25 +140,25 @@ The supplied source contains:
 ```text
 linspectacles_gpu_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── gpu_inspector/
     ├── __init__.py
+    ├── _support.py
     ├── applet.py
     ├── collectors.py
-    ├── procfs.py
+    ├── icon.png
     ├── presentation.py
-    ├── _support.py
-    └── icon.png
+    └── procfs.py
 ```
 
 `applet.json` defines the applet's LinSpectacles identity and integration metadata. `standalone.py` provides direct standalone launching, while the applet entrypoint allows the same inspector to run inside LinSpectacles Hub.
 
 ## Configuration
 
-GPU Inspector persists presentation state implemented by the applet, including active view, Metadata Details visibility/layout and per-view column settings where supported.
+GPU Inspector saves per-view hidden-column preferences and Metadata Details visibility and layout.
 
 Persisted UI state does not grant additional process visibility or change GPU/DRM state.
 
@@ -166,7 +166,7 @@ Persisted UI state does not grant additional process visibility or change GPU/DR
 
 GPU Inspector owns **GPU and DRM device/client evidence**.
 
-**Hardware Topology** remains authoritative for broader PCI, NUMA and IOMMU topology. **Kernel Modules** remains authoritative for kernel-module inspection. **Power & Thermal Inspector** remains the system-wide thermal/power specialist. A **Display Server Inspector** owns graphical-session, compositor, output, mode and protocol evidence rather than having GPU Inspector infer those relationships.
+**Hardware Topology** remains authoritative for broader PCI, NUMA and IOMMU topology. **Kernel Modules** remains authoritative for kernel-module inspection. **Power and Thermal Inspector** remains the system-wide thermal/power specialist. **Display Server** owns graphical-session, compositor, output, mode and protocol evidence rather than having GPU Inspector infer those relationships.
 
 ## License
 
@@ -176,6 +176,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/gpu-inspector>
 - Issues: <https://github.com/linspectacles/gpu-inspector/issues>
 
